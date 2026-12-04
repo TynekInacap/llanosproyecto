@@ -110,6 +110,8 @@ Cada vez que el estado cambia, el sistema crea automáticamente un registro en `
    DB_HOST=localhost
    DB_PORT=3306
    ```
+   > `settings.py` fuerza el motor **InnoDB** en la conexión: WAMP trae MyISAM por defecto, que no admite llaves foráneas reales y provoca el error *"Specified key was too long"* al migrar.
+
 4. **Migraciones y datos iniciales**
    ```
    python manage.py migrate
